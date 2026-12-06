@@ -1,7 +1,9 @@
 import matplotlib.pyplot as plt
+import matplotlib.font_manager as fm
 import matplotlib.patches as patches
 from pathlib import Path
 import textwrap
+import os
 
 
 def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
@@ -10,8 +12,20 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
     img_dir.mkdir(parents=True, exist_ok=True)
     img_path = img_dir / f"{kp_id}_示意图.png"
 
-    plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+    # ================= 强制读取项目自带的字体 =================
+    font_path = Path(__file__).resolve().parent / "simhei.ttf"  # 寻找 src 目录下的字体文件
+    if font_path.exists():
+        # 加载字体并注册
+        fm.fontManager.addfont(str(font_path))
+        font_name = fm.FontProperties(fname=str(font_path)).get_name()
+        plt.rcParams['font.family'] = font_name
+        plt.rcParams['font.sans-serif'] = [font_name]
+    else:
+        # 兜底设置
+        plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
+
     plt.rcParams['axes.unicode_minus'] = False
+    # =========================================================
 
     fig, ax = plt.subplots(figsize=(8, 6), facecolor='white')
     ax.set_xlim(0, 10)
@@ -53,33 +67,27 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
         ax.text(1, 3, '下沉: F浮 < G', fontsize=16, color='#D32F2F', weight='bold')
         ax.add_patch(patches.Rectangle((6.5, 2.5), 1, 1, color='#8D6E63'))
 
-    # 4. 终极杀手锏：电路图模板 (支持欧姆定律等)
+    # 4. 电路图模板 (欧姆定律等)
     elif "欧姆" in kp_name or "电路" in kp_name or "电学" in kp_name:
         ax.text(5, 9, kp_name, ha='center', fontsize=20, weight='bold', color='#333333')
         ax.text(5, 8, 'I = U / R', ha='center', fontsize=22, color='#D32F2F', weight='bold')
 
-        # 画一个闭环电路图
-        # 导线
         ax.plot([2, 8, 8, 2, 2], [2, 2, 6, 6, 2], color='black', linewidth=2)
-        # 电池 (左侧)
         ax.plot([1.8, 1.8], [3.5, 4.5], color='black', linewidth=3)
         ax.plot([2.2, 2.2], [3.8, 4.2], color='black', linewidth=3)
         ax.text(1.2, 4, '电源 U', fontsize=12)
-        # 电阻 (上方)
         ax.add_patch(patches.Rectangle((4.5, 5.8), 1, 0.4, fill=False, edgecolor='blue', lw=2))
         ax.text(5, 6.5, '电阻 R', fontsize=12, color='blue')
-        # 电流表 (右侧)
         ax.add_patch(patches.Circle((8, 4), 0.4, fill=False, edgecolor='red', lw=2))
         ax.text(8, 4, 'A', ha='center', va='center', fontsize=14, color='red')
         ax.text(8.8, 4, '电流 I', fontsize=12, color='red')
-        # 电流方向箭头
         ax.arrow(5, 2, 1, 0, head_width=0.2, head_length=0.3, fc='#388E3C', ec='#388E3C')
         ax.text(5.5, 1.5, '电流方向', fontsize=10, color='#388E3C')
 
         ax.text(5, 0.5, '电压一定时，电流与电阻成反比\n电阻一定时，电流与电压成正比', ha='center', fontsize=12,
                 color='#555555')
 
-    # 5. 万能兜底
+    # 5. 万能兜底 (知识卡片)
     else:
         ax.add_patch(patches.FancyBboxPatch((1, 1), 8, 8, boxstyle="round,pad=0.2",
                                             edgecolor='#2196F3', facecolor='#F3F8FF', linewidth=3))
