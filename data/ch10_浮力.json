@@ -1,0 +1,88 @@
+{
+  "chapter": "第十章 浮力",
+  "grade": "八年级下册",
+  "subject": "物理",
+  "sections": [
+    {
+      "title": "第1节 浮力",
+      "points": [
+        {
+          "id": "KP01",
+          "name": "浮力的概念及测量",
+          "content": "浸在液体中的物体受到液体向上的托力，这个力叫做浮力。方向竖直向上，施力物体是液体或气体。用弹簧测力计测量浮力：F浮 = G - F示。产生原因是液体对物体向上和向下的压力差。",
+          "objectives": ["知道浮力的概念和方向", "会用弹簧测力计测量浮力", "理解浮力产生的原因"],
+          "keyPoint": "浮力的概念与测量方法",
+          "difficultPoint": "理解浮力产生的原因是压力差",
+          "prerequisites": [],
+          "lessonType": "新授课",
+          "resourceTypes": ["lesson_plan", "svg", "audio", "exercise"]
+        },
+        {
+          "id": "KP02",
+          "name": "浮力产生的原因",
+          "content": "浸没在液体中的物体，上下表面受到液体的压力不同。下表面深度大、压强大，上表面深度小、压强小，因此下表面受到向上的压力大于上表面受到向下的压力，这个压力差就是浮力。若物体下表面与容器底紧密接触（如桥墩），则不受浮力。",
+          "objectives": ["理解浮力是由液体对物体上下表面的压力差产生的", "能分析物体是否受到浮力"],
+          "keyPoint": "压力差法分析浮力",
+          "difficultPoint": "判断物体是否受浮力（如桥墩、紧密接触）",
+          "prerequisites": ["KP01"],
+          "lessonType": "新授课",
+          "resourceTypes": ["lesson_plan", "svg", "audio", "exercise"]
+        }
+      ]
+    },
+    {
+      "title": "第2节 阿基米德原理",
+      "points": [
+        {
+          "id": "KP03",
+          "name": "阿基米德原理",
+          "content": "浸在液体中的物体受到向上的浮力，浮力的大小等于它排开的液体所受的重力。公式：F浮 = G排 = ρ液 g V排。适用于液体和气体。",
+          "objectives": ["理解阿基米德原理的内容", "会用 F浮 = ρ液 g V排 计算浮力", "知道原理也适用于气体"],
+          "keyPoint": "阿基米德原理公式及应用",
+          "difficultPoint": "理解 V排 与 V物 的区别",
+          "prerequisites": ["KP01"],
+          "lessonType": "新授课",
+          "resourceTypes": ["lesson_plan", "svg", "audio", "exercise"]
+        },
+        {
+          "id": "KP04",
+          "name": "阿基米德原理的实验探究",
+          "content": "用弹簧测力计测物体重力 G，再将物体浸入溢水杯的液体中，读出测力计示数 F示，同时用小桶收集排开的液体并测其重力 G排。比较 F浮 = G - F示 与 G排，发现 F浮 = G排，从而验证阿基米德原理。",
+          "objectives": ["经历探究浮力大小与排开液体重力关系的实验过程", "会设计实验、记录数据、分析得出结论"],
+          "keyPoint": "实验步骤与数据分析",
+          "difficultPoint": "溢水杯的使用与排开液体重力的测量",
+          "prerequisites": ["KP03"],
+          "lessonType": "实验探究课",
+          "resourceTypes": ["lesson_plan", "svg", "audio", "exercise"]
+        }
+      ]
+    },
+    {
+      "title": "第3节 物体的浮沉条件及应用",
+      "points": [
+        {
+          "id": "KP05",
+          "name": "物体的浮沉条件",
+          "content": "当F浮 > G时物体上浮；当F浮 = G时物体悬浮；当F浮 < G时物体下沉。漂浮时F浮 = G，且V排 < V物；悬浮时F浮 = G，且V排 = V物。",
+          "objectives": ["理解物体浮沉的受力条件", "能区分漂浮与悬浮", "能用浮沉条件解释生活现象"],
+          "keyPoint": "浮沉条件与漂浮/悬浮的区别",
+          "difficultPoint": "漂浮与悬浮的 V排 差异",
+          "prerequisites": ["KP03"],
+          "lessonType": "新授课",
+          "resourceTypes": ["lesson_plan", "svg", "audio", "exercise"]
+        },
+        {
+          "id": "KP06",
+          "name": "浮沉条件的应用",
+          "content": "轮船做成瓢状增大排开水体积；潜水艇通过充水排水改变自身重力实现上浮下沉；气球飞艇充入密度小于空气的气体；密度计漂浮时浮力等于重力，液面位置对应液体密度。",
+          "objectives": ["能用浮沉条件解释轮船、潜水艇、气球、密度计的原理", "能分析改变浮沉状态的方法"],
+          "keyPoint": "四类应用的原理分析",
+          "difficultPoint": "潜水艇与密度计的受力分析",
+          "prerequisites": ["KP05"],
+          "lessonType": "应用课",
+          "resourceTypes": ["lesson_plan", "svg", "audio", "exercise"]
+        }
+      ]
+    }
+  ]
+}

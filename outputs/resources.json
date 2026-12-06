@@ -1,0 +1,44 @@
+[
+  {
+    "kp_id": "KP01",
+    "kp_name": "浮力的概念及测量",
+    "markdown": "KP01_完整教案.md",
+    "image": "KP01_示意图.png",
+    "audio": "KP01_讲解.mp3"
+  },
+  {
+    "kp_id": "KP02",
+    "kp_name": "浮力产生的原因",
+    "markdown": "KP02_完整教案.md",
+    "image": "KP02_示意图.png",
+    "audio": "KP02_讲解.mp3"
+  },
+  {
+    "kp_id": "KP03",
+    "kp_name": "阿基米德原理",
+    "markdown": "KP03_完整教案.md",
+    "image": "KP03_示意图.png",
+    "audio": "KP03_讲解.mp3"
+  },
+  {
+    "kp_id": "KP04",
+    "kp_name": "阿基米德原理的实验探究",
+    "markdown": "KP04_完整教案.md",
+    "image": "KP04_示意图.png",
+    "audio": "KP04_讲解.mp3"
+  },
+  {
+    "kp_id": "KP05",
+    "kp_name": "物体的浮沉条件",
+    "markdown": "KP05_完整教案.md",
+    "image": "KP05_示意图.png",
+    "audio": "KP05_讲解.mp3"
+  },
+  {
+    "kp_id": "KP06",
+    "kp_name": "浮沉条件的应用",
+    "markdown": "KP06_完整教案.md",
+    "image": "KP06_示意图.png",
+    "audio": "KP06_讲解.mp3"
+  }
+]
