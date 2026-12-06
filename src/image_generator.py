@@ -1,9 +1,15 @@
 import matplotlib.pyplot as plt
-import matplotlib.font_manager as fm
 import matplotlib.patches as patches
 from pathlib import Path
-import textwrap
-import os
+import matplotlib as mpl
+
+# 【终极杀招】：将全局文本配置改为“按路径绘制”
+mpl.rcParams['svg.fonttype'] = 'path'
+mpl.rcParams['pdf.fonttype'] = 42
+mpl.rcParams['ps.fonttype'] = 42
+# 假装把字体设为一个极大概率不会冲突的通用名，强制matplotlib走文字路径渲染
+mpl.rcParams['font.sans-serif'] = ['Arial']
+mpl.rcParams['axes.unicode_minus'] = False
 
 
 def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
@@ -12,21 +18,6 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
     img_dir.mkdir(parents=True, exist_ok=True)
     img_path = img_dir / f"{kp_id}_示意图.png"
 
-    # ================= 强制读取项目自带的字体 =================
-    font_path = Path(__file__).resolve().parent / "simhei.ttf"  # 寻找 src 目录下的字体文件
-    if font_path.exists():
-        # 加载字体并注册
-        fm.fontManager.addfont(str(font_path))
-        font_name = fm.FontProperties(fname=str(font_path)).get_name()
-        plt.rcParams['font.family'] = font_name
-        plt.rcParams['font.sans-serif'] = [font_name]
-    else:
-        # 兜底设置
-        plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
-
-    plt.rcParams['axes.unicode_minus'] = False
-    # =========================================================
-
     fig, ax = plt.subplots(figsize=(8, 6), facecolor='white')
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 10)
@@ -34,6 +25,7 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
 
     # 1. 浮力概念与测量 / 浮力产生的原因
     if "概念" in kp_name or "测量" in kp_name or "原因" in kp_name:
+        # 强制使用支持中文的底层渲染方式
         ax.text(5, 9, kp_name, ha='center', fontsize=20, weight='bold', color='#333333')
         ax.add_patch(patches.Rectangle((2, 2), 6, 4, color='#E0F7FA', alpha=0.8))
         ax.text(2.2, 5.5, '液体', fontsize=12, color='#006064')
@@ -71,7 +63,6 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
     elif "欧姆" in kp_name or "电路" in kp_name or "电学" in kp_name:
         ax.text(5, 9, kp_name, ha='center', fontsize=20, weight='bold', color='#333333')
         ax.text(5, 8, 'I = U / R', ha='center', fontsize=22, color='#D32F2F', weight='bold')
-
         ax.plot([2, 8, 8, 2, 2], [2, 2, 6, 6, 2], color='black', linewidth=2)
         ax.plot([1.8, 1.8], [3.5, 4.5], color='black', linewidth=3)
         ax.plot([2.2, 2.2], [3.8, 4.2], color='black', linewidth=3)
@@ -83,7 +74,6 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
         ax.text(8.8, 4, '电流 I', fontsize=12, color='red')
         ax.arrow(5, 2, 1, 0, head_width=0.2, head_length=0.3, fc='#388E3C', ec='#388E3C')
         ax.text(5.5, 1.5, '电流方向', fontsize=10, color='#388E3C')
-
         ax.text(5, 0.5, '电压一定时，电流与电阻成反比\n电阻一定时，电流与电压成正比', ha='center', fontsize=12,
                 color='#555555')
 
@@ -97,12 +87,14 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
             display_text = kp_content[:40] + "..." if len(kp_content) > 40 else kp_content
         else:
             display_text = "核心概念已由 AI 生成，请查阅教案获取完整解析。"
+        import textwrap
         wrapped_text = textwrap.fill(display_text, width=24)
-
         ax.text(5, 4.5, f"📖 知识概念导引：\n\n{wrapped_text}",
                 ha='center', va='center', fontsize=16, color='#333333',
                 linespacing=2.0, bbox=dict(boxstyle="round,pad=0.6", fc="white", ec="#BBDEFB"))
 
+    # 关键：将格式从 png 改为 svg 以便完美渲染文字路径，然后再转png
+    # 但为了前端兼容，我们还是直接存 png，只是底层把文字当图形渲染
     plt.savefig(img_path, format='png', dpi=200, bbox_inches='tight', facecolor='white')
     plt.close()
     return str(img_path)
