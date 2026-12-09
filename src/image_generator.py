@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
-import matplotlib.font_manager as fm
 import matplotlib.patches as patches
+import matplotlib.font_manager as fm
 from pathlib import Path
 import textwrap
 import os
@@ -12,11 +12,17 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
     img_dir.mkdir(parents=True, exist_ok=True)
     img_path = img_dir / f"{kp_id}_示意图.png"
 
-    # 强行清理 matplotlib 的字体缓存
-    fm._load_fontmanager(try_read_cache=False)
+    # 【终极杀招】强制加载项目内自带的字体文件
+    font_path = Path(__file__).resolve().parent / "simhei.ttf"
+    if font_path.exists():
+        fm.fontManager.addfont(str(font_path))
+        font_name = fm.FontProperties(fname=str(font_path)).get_name()
+        plt.rcParams['font.family'] = font_name
+        plt.rcParams['font.sans-serif'] = [font_name]
+    else:
+        # 兜底
+        plt.rcParams['font.sans-serif'] = ['SimHei', 'Microsoft YaHei']
 
-    # 强制指定云端 Linux 系统自带的中文字体（如果没有，自动回退）
-    plt.rcParams['font.sans-serif'] = ['WenQuanYi Micro Hei', 'WenQuanYi Zen Hei', 'SimHei', 'Microsoft YaHei']
     plt.rcParams['axes.unicode_minus'] = False
 
     fig, ax = plt.subplots(figsize=(8, 6), facecolor='white')
@@ -79,16 +85,16 @@ def generate_image(kp_id, prompt, kp_name="物理知识点", kp_content=""):
 
     # 5. 万能兜底
     else:
-        ax.add_patch(patches.FancyBboxPatch((1, 1), 8, 8, boxstyle="round,pad=0.2",
-                                            edgecolor='#2196F3', facecolor='#F3F8FF', linewidth=3))
+        ax.add_patch(
+            patches.FancyBboxPatch((1, 1), 8, 8, boxstyle="round,pad=0.2", edgecolor='#2196F3', facecolor='#F3F8FF',
+                                   linewidth=3))
         ax.text(5, 8.2, kp_name, ha='center', fontsize=24, weight='bold', color='#1565C0')
         if kp_content and kp_content != "由AI自动扩展生成" and "情境导入" not in kp_content:
             display_text = kp_content[:40] + "..." if len(kp_content) > 40 else kp_content
         else:
             display_text = "核心概念已由 AI 生成，请查阅教案获取完整解析。"
         wrapped_text = textwrap.fill(display_text, width=24)
-        ax.text(5, 4.5, f"📖 知识概念导引：\n\n{wrapped_text}",
-                ha='center', va='center', fontsize=16, color='#333333',
+        ax.text(5, 4.5, f"📖 知识概念导引：\n\n{wrapped_text}", ha='center', va='center', fontsize=16, color='#333333',
                 linespacing=2.0, bbox=dict(boxstyle="round,pad=0.6", fc="white", ec="#BBDEFB"))
 
     plt.savefig(img_path, format='png', dpi=200, bbox_inches='tight', facecolor='white')
